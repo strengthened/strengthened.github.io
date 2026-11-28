@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>keycloak-mcp · Strengthened Projects</title>
+  <meta name="description" content="An MCP server that exposes the Keycloak Admin REST API as tools, so an MCP client can inspect and administer a Keycloak instance in plain language.">
+  <meta property="og:title" content="keycloak-mcp">
+  <meta property="og:description" content="An MCP server that exposes the Keycloak Admin REST API as tools.">
+  <meta property="og:image" content="https://github.com/strengthened.png">
+  <link rel="icon" href="https://github.com/strengthened.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+<div class="nav-wrap">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="wordmark" href="../../"><span class="wordmark-bar" aria-hidden="true"></span>Strengthened</a>
+      <ul>
+        <li><a href="../../#projects">All projects</a></li>
+        <li><a href="#docs">Documentation</a></li>
+        <li><a class="key key--small" href="https://github.com/strengthened/keycloak-mcp">Repository</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="field" aria-hidden="true" data-names="listRealms searchUsers getUserGroups getUserRoles listClients getClient getRealm getServerVersion"><canvas></canvas></div>
+  <div class="container">
+    <div class="hero-text">
+      <h1>keycloak-mcp</h1>
+      <p class="lead">Administer Keycloak in plain language from any MCP client.</p>
+      <div class="actions">
+        <a class="key key--primary" href="https://github.com/strengthened/keycloak-mcp">View the repository</a>
+        <a class="key" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/risks.md">Before you use it</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Stack</dt><dd>Java, Quarkus</dd></div>
+        <div><dt>License</dt><dd>EUPL-1.2</dd></div>
+        <div><dt>Since</dt><dd class="num">2026</dd></div>
+        <div><dt>Status</dt><dd class="status status--active"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Active</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="mapping" aria-labelledby="mapping-head">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="mapping-head">One question, two tool calls</h2>
+        <p class="lead">A plain question becomes Keycloak Admin API calls.</p>
+      </div>
+      <div class="map">
+        <div class="pane cut">
+          <div class="pane-head"><span>You ask</span><span>Claude Code</span></div>
+          <div class="pane-body">
+            <p class="ask">Which groups is asmith in, in realm acme?</p>
+            <p class="answer">The answer<strong>/engineering</strong></p>
+          </div>
+        </div>
+        <div class="pane cut">
+          <div class="pane-head"><span>The client calls</span><span>keycloak-mcp</span></div>
+          <div class="pane-body">
+            <ol class="calls">
+              <li><pre><span class="fn">searchUsers</span>({ realm: "acme", search: "asmith" })
+<span class="cm">// returns asmith's user id</span></pre></li>
+              <li><pre><span class="fn">getUserGroups</span>({ realm: "acme", userId: &lt;asmith's id&gt; })
+<span class="cm">// [{ name: "engineering", path: "/engineering" }]</span></pre></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="map-note">Run against the sample realm that ships with the project.</p>
+    </div>
+  </section>
+
+  <section class="guards" aria-labelledby="guards-head">
+    <div class="container guards-grid">
+      <div class="head-block">
+        <h2 id="guards-head">Careful by default</h2>
+        <p class="lead">The write tools change a live server, so the server limits them.</p>
+      </div>
+      <ul class="rows">
+        <li><h3>Deletes ask first</h3><p>Destructive tools run only after you accept a confirmation dialog in the MCP client.</p></li>
+        <li><h3>The master realm is off limits</h3><p>Every write tool refuses <code>master</code>, because it holds the Keycloak administrators.</p></li>
+        <li><h3>Secrets stay hidden</h3><p>Tools that return client secrets exist only when <code>MCP_CLIENT_SECRETS_ENABLED=true</code>.</p></li>
+        <li><h3>Two transports</h3><p>Run it as a local stdio process, or share it over Streamable HTTP behind a bearer token.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="involve" id="docs" aria-labelledby="docs-head">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="docs-head">Documentation</h2>
+      </div>
+      <div class="involve-grid">
+        <div class="involve-item cut">
+          <h3>Before you use it</h3>
+          <p>The risks of letting an MCP client change a Keycloak server, and how to limit them.</p>
+          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/risks.md">Read the risks</a>
+        </div>
+        <div class="involve-item cut">
+          <h3>Connect Claude Code</h3>
+          <p>The container images, the admin service account, and a shared HTTP server.</p>
+          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/connect.md">Connect a client</a>
+        </div>
+        <div class="involve-item cut">
+          <h3>Tools</h3>
+          <p>Every tool the server offers, each with an example prompt.</p>
+          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/tools.md">Browse the tools</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contribute" aria-labelledby="contribute-head">
+    <div class="container guards-grid">
+      <div class="head-block">
+        <h2 id="contribute-head">Contribute</h2>
+      </div>
+      <ul class="rows">
+        <li><h3>Report a bug</h3><p><a class="link" href="https://github.com/strengthened/keycloak-mcp/issues">Open an issue</a> with the steps that reproduce it.</p></li>
+        <li><h3>Send a change</h3><p><a class="link" href="https://github.com/strengthened/keycloak-mcp/blob/main/CONTRIBUTING.md">Read the contributing guide</a>. Every commit needs a Developer Certificate of Origin sign-off.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <p class="closing">Strengthened Projects</p>
+      <div>
+        <h2>Projects</h2>
+        <ul>
+          <li><a class="link" href="./">keycloak-mcp</a></li>
+          <li><a class="link" href="https://github.com/strengthened/prometheus-healthchecks">prometheus-healthchecks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Organization</h2>
+        <ul>
+          <li><a class="link" href="../../">Home</a></li>
+          <li><a class="link" href="https://github.com/strengthened">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Maintainer</h2>
+        <ul>
+          <li><a class="link" href="https://github.com/filippobuletto">Filippo Buletto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>keycloak-mcp is licensed under the EUPL-1.2.</span>
+      <span>Keycloak is a trademark of its owners. This project is not affiliated with the Keycloak project.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../field.js" defer></script>
+</body>
+</html>

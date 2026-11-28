@@ -30,7 +30,7 @@
 </div>
 
 <header class="hero">
-  <div class="field" aria-hidden="true"><canvas></canvas></div>
+  <div class="field" aria-hidden="true" data-names="keycloak-mcp prometheus-healthchecks"><canvas></canvas></div>
   <div class="container">
     <div class="hero-text">
       <h1>Small tools that do one job.</h1>
@@ -55,8 +55,8 @@
         </thead>
         <tbody>
           <tr class="lead-row">
-            <td><a class="name" href="https://github.com/strengthened/keycloak-mcp">keycloak-mcp</a></td>
-            <td class="desc">An MCP server that exposes the Keycloak Admin REST API as tools, so an MCP client can inspect and administer a Keycloak instance in plain language.</td>
+            <td><a class="name" href="./projects/keycloak-mcp/">keycloak-mcp</a></td>
+            <td class="desc">An MCP server that exposes the Keycloak Admin REST API as tools, so an MCP client can inspect and administer a Keycloak instance in plain language.<br><a class="link" href="./projects/keycloak-mcp/">See how it works</a></td>
             <td data-label="Stack">Java, Quarkus</td>
             <td data-label="License">EUPL-1.2</td>
             <td class="num" data-label="Since">2026</td>
@@ -75,51 +75,6 @@
     </div>
   </section>
 
-  <section class="mapping" aria-labelledby="mapping-head">
-    <div class="container">
-      <div class="head-block">
-        <h2 id="mapping-head">One question, two tool calls</h2>
-        <p class="lead">keycloak-mcp turns a plain question into Keycloak Admin API calls.</p>
-      </div>
-      <div class="map">
-        <div class="pane cut">
-          <div class="pane-head"><span>You ask</span><span>Claude Code</span></div>
-          <div class="pane-body">
-            <p class="ask">Which groups is asmith in, in realm acme?</p>
-            <p class="answer">The answer<strong>/engineering</strong></p>
-          </div>
-        </div>
-        <div class="pane cut">
-          <div class="pane-head"><span>The client calls</span><span>keycloak-mcp</span></div>
-          <div class="pane-body">
-            <ol class="calls">
-              <li><pre><span class="fn">searchUsers</span>({ realm: "acme", search: "asmith" })
-<span class="cm">// returns asmith's user id</span></pre></li>
-              <li><pre><span class="fn">getUserGroups</span>({ realm: "acme", userId: &lt;asmith's id&gt; })
-<span class="cm">// [{ name: "engineering", path: "/engineering" }]</span></pre></li>
-            </ol>
-          </div>
-        </div>
-      </div>
-      <p class="map-note">Run against the sample realm that ships with the project.</p>
-    </div>
-  </section>
-
-  <section class="guards" aria-labelledby="guards-head">
-    <div class="container guards-grid">
-      <div class="head-block">
-        <h2 id="guards-head">Careful by default</h2>
-        <p class="lead">The write tools change a live server, so keycloak-mcp limits them.</p>
-      </div>
-      <ul class="rows">
-        <li><h3>Deletes ask first</h3><p>Destructive tools run only after you accept a confirmation dialog in the MCP client.</p></li>
-        <li><h3>The master realm is off limits</h3><p>Every write tool refuses <code>master</code>, because it holds the Keycloak administrators.</p></li>
-        <li><h3>Secrets stay hidden</h3><p>Tools that return client secrets exist only when <code>MCP_CLIENT_SECRETS_ENABLED=true</code>.</p></li>
-        <li><h3>Two transports</h3><p>Run it as a local stdio process, or share it over Streamable HTTP behind a bearer token.</p></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="involve" id="involve" aria-labelledby="involve-head">
     <div class="container">
       <div class="head-block">
@@ -129,12 +84,12 @@
         <div class="involve-item cut">
           <h3>Report a bug</h3>
           <p>Open an issue in the project’s repository, with the steps that reproduce it.</p>
-          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/issues">Open an issue</a>
+          <a class="key key--small" href="https://github.com/orgs/strengthened/repositories">Find the repository</a>
         </div>
         <div class="involve-item cut">
           <h3>Send a change</h3>
           <p>Open a pull request. Keep it small and describe the problem it solves.</p>
-          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/pulls">See pull requests</a>
+          <a class="key key--small" href="https://github.com/pulls?q=is%3Aopen+is%3Apr+org%3Astrengthened">See open pull requests</a>
         </div>
         <div class="involve-item cut">
           <h3>Report a vulnerability</h3>
@@ -153,7 +108,7 @@
       <div>
         <h2>Projects</h2>
         <ul>
-          <li><a class="link" href="https://github.com/strengthened/keycloak-mcp">keycloak-mcp</a></li>
+          <li><a class="link" href="./projects/keycloak-mcp/">keycloak-mcp</a></li>
           <li><a class="link" href="https://github.com/strengthened/prometheus-healthchecks">prometheus-healthchecks</a></li>
         </ul>
       </div>
@@ -173,76 +128,10 @@
     </div>
     <div class="legal">
       <span>Each project states its own license in its repository.</span>
-      <span>Keycloak is a trademark of its owners. This site is not affiliated with the Keycloak project.</span>
     </div>
   </div>
 </footer>
 
-<script>
-(() => {
-  const host = document.querySelector('.field');
-  const canvas = host && host.querySelector('canvas');
-  if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext('2d');
-  const css = getComputedStyle(document.documentElement);
-  const v = (n) => css.getPropertyValue(n).trim();
-  const tints = ['--color-glyph-1', '--color-glyph-2', '--color-glyph-3', '--color-glyph-4', '--color-accent-deep'].map(v);
-  const font = v('--font-outlier');
-  const CW = 8, CH = 16, RAMP = ' .:-=+*#%@';
-  const NAMES = ['listRealms', 'searchUsers', 'getUserGroups', 'getUserRoles', 'listClients', 'getClient', 'getRealm', 'getServerVersion'];
-  let cols = 0, rows = 0, dpr = 1, t = 0, running = false, raf = 0, last = 0;
-
-  const size = () => {
-    const r = host.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
-    cols = Math.ceil(r.width / CW); rows = Math.ceil(r.height / CH);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = `12px ${font}`; ctx.textBaseline = 'top';
-  };
-
-  const noise = (x, y, k) =>
-    Math.sin(x * 0.11 + k) * Math.cos(y * 0.23 - k * 0.7) + Math.sin((x + y) * 0.05 + k * 0.4) * 0.6;
-
-  const draw = () => {
-    ctx.clearRect(0, 0, cols * CW, rows * CH);
-    const lane = Math.floor(cols * 0.62);
-    for (let y = 0; y < rows; y++) {
-      const named = y % 4 === 2 && y > 1 && y < rows - 2;
-      for (let x = 0; x < cols; x++) {
-        if (named && x >= lane) continue;
-        const fade = 1 - x / cols;
-        const n = (noise(x, y, t) + 1.6) / 3.2 * fade * 1.15;
-        if (n < 0.18) continue;
-        const i = Math.min(RAMP.length - 1, Math.floor(n * RAMP.length));
-        ctx.fillStyle = tints[Math.min(4, Math.floor(n * 4.4))];
-        ctx.fillText(RAMP[i], x * CW, y * CH);
-      }
-      if (named) {
-        const name = NAMES[(y / 4 | 0) % NAMES.length];
-        ctx.fillStyle = tints[2];
-        ctx.fillText('─'.repeat(3) + ' ', lane * CW, y * CH);
-        ctx.fillStyle = tints[4];
-        ctx.fillText(name, (lane + 4) * CW, y * CH);
-      }
-    }
-  };
-
-  const loop = (now) => {
-    if (!running) return;
-    if (now - last > 33) { t += 0.02; draw(); last = now; }
-    raf = requestAnimationFrame(loop);
-  };
-
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  size(); draw(); host.classList.add('is-live');
-  new ResizeObserver(() => { size(); draw(); }).observe(host);
-  new IntersectionObserver(([e]) => {
-    running = e.isIntersecting && !still.matches;
-    cancelAnimationFrame(raf);
-    if (running) raf = requestAnimationFrame(loop);
-  }).observe(host);
-})();
-</script>
+<script src="./field.js" defer></script>
 </body>
 </html>
