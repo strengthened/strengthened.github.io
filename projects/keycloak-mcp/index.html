@@ -22,6 +22,7 @@
       <a class="wordmark" href="../../"><span class="wordmark-bar" aria-hidden="true"></span>Strengthened</a>
       <ul>
         <li><a href="../../#projects">All projects</a></li>
+        <li><a href="#helm">Helm chart</a></li>
         <li><a href="#docs">Documentation</a></li>
         <li><a class="key key--small" href="https://github.com/strengthened/keycloak-mcp">Repository</a></li>
       </ul>
@@ -87,11 +88,43 @@
         <p class="lead">The write tools change a live server, so the server limits them.</p>
       </div>
       <ul class="rows">
-        <li><h3>Deletes ask first</h3><p>Destructive tools run only after you accept a confirmation dialog in the MCP client.</p></li>
+        <li><h3>Deletes ask first</h3><p>Deletes and realm-level changes run only after you accept a confirmation dialog in the MCP client. Clients without dialogs can set <code>MCP_CONFIRM_MODE=flag</code>, where the call needs <code>confirm=true</code>.</p></li>
         <li><h3>The master realm is off limits</h3><p>Every write tool refuses <code>master</code>, because it holds the Keycloak administrators.</p></li>
         <li><h3>Secrets stay hidden</h3><p>Tools that return client secrets exist only when <code>MCP_CLIENT_SECRETS_ENABLED=true</code>.</p></li>
-        <li><h3>Two transports</h3><p>Run it as a local stdio process, or share it over Streamable HTTP behind a bearer token.</p></li>
+        <li><h3>Each user keeps their own roles</h3><p>Over HTTP the server has no Keycloak identity of its own. It exchanges each user's token and calls Keycloak as that user, so Keycloak checks the user's own admin roles.</p></li>
+        <li><h3>Three ways to run</h3><p>Run it as a local stdio process, as a shared HTTP server behind your reverse proxy, or on Kubernetes from the Helm chart.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="kube" id="helm" aria-labelledby="helm-head">
+    <div class="container guards-grid">
+      <div class="head-block">
+        <h2 id="helm-head">Run it on Kubernetes</h2>
+        <p class="lead">A Helm chart deploys the shared HTTP server for a team.</p>
+        <div class="actions">
+          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/charts/keycloak-mcp/README.md">Read the chart guide</a>
+        </div>
+      </div>
+      <div class="kube-body">
+        <div class="pane cut">
+          <div class="pane-head"><span>Install</span><span>Helm 4</span></div>
+          <div class="pane-body">
+            <pre class="install"><span class="cm"># the exchange client's secret is in the Secret keycloak-mcp-exchange</span>
+helm install keycloak-mcp oci://ghcr.io/strengthened/charts/keycloak-mcp \
+  --version &lt;chart version&gt; -n keycloak-mcp \
+  --set keycloakUrl=https://keycloak.example.com \
+  --set publicUrl=https://mcp.example.com/mcp \
+  --set exchangeClientSecret.existingSecret=keycloak-mcp-exchange</pre>
+          </div>
+        </div>
+        <ul class="rows">
+          <li><h3>A restricted pod</h3><p>The pod meets the Pod Security "restricted" profile, and the values schema rejects overrides that break it.</p></li>
+          <li><h3>Probes on a private port</h3><p>The kubelet checks <code>/q/health/*</code> on port 9000, which no Service, Ingress or HTTPRoute of the chart reaches. The pod turns ready once it reaches the issuer realm.</p></li>
+          <li><h3>Your choice of route</h3><p>Expose the server with an Ingress, a Gateway API HTTPRoute or your own proxy, and limit its traffic with a NetworkPolicy.</p></li>
+          <li><h3>The secret stays out of Helm</h3><p>Point the chart at an existing Secret, for example one made by External Secrets or Sealed Secrets.</p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -108,7 +141,7 @@
         </div>
         <div class="involve-item cut">
           <h3>Connect Claude Code</h3>
-          <p>The container images, the admin service account, and a shared HTTP server.</p>
+          <p>The container images, the admin service account, and a shared HTTP server, on its own or on Kubernetes with the Helm chart.</p>
           <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/connect.md">Connect a client</a>
         </div>
         <div class="involve-item cut">
