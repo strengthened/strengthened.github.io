@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strengthened Projects</title>
+  <meta name="description" content="Small, focused open source tools for Java, observability and identity management, maintained by Filippo Buletto.">
+  <meta property="og:title" content="Strengthened Projects">
+  <meta property="og:description" content="Small, focused open source tools for Java, observability and identity management.">
+  <meta property="og:image" content="https://github.com/strengthened.png">
+  <link rel="icon" href="https://github.com/strengthened.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="nav-wrap">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="wordmark" href="./"><span class="wordmark-bar" aria-hidden="true"></span>Strengthened</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#involve">Get involved</a></li>
+        <li><a class="key key--small" href="https://github.com/strengthened">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="field" aria-hidden="true"><canvas></canvas></div>
+  <div class="container">
+    <div class="hero-text">
+      <h1>Small tools that do one job.</h1>
+      <p class="lead">Open source projects by Filippo Buletto, for Java, observability and identity management.</p>
+      <div class="actions">
+        <a class="key key--primary" href="#projects">Browse the projects</a>
+        <a class="key" href="https://github.com/strengthened">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="projects" id="projects" aria-labelledby="projects-head">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="projects-head">Projects, newest first</h2>
+      </div>
+      <table class="index">
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Stack</th><th scope="col">License</th><th scope="col">Since</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr class="lead-row">
+            <td><a class="name" href="https://github.com/strengthened/keycloak-mcp">keycloak-mcp</a></td>
+            <td class="desc">An MCP server that exposes the Keycloak Admin REST API as tools, so an MCP client can inspect and administer a Keycloak instance in plain language.</td>
+            <td data-label="Stack">Java, Quarkus</td>
+            <td data-label="License">EUPL-1.2</td>
+            <td class="num" data-label="Since">2026</td>
+            <td><span class="status status--active"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Active</span></td>
+          </tr>
+          <tr>
+            <td><a class="name" href="https://github.com/strengthened/prometheus-healthchecks">prometheus-healthchecks</a></td>
+            <td class="desc">Exposes application health checks as metrics through the Prometheus Java Simpleclient.<br><a class="link" href="https://strengthened.github.io/prometheus-healthchecks/">Read the documentation</a></td>
+            <td data-label="Stack">Java</td>
+            <td data-label="License">MIT</td>
+            <td class="num" data-label="Since">2018</td>
+            <td><span class="status status--archived"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 6v7h9V6M6.5 9h3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Archived</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mapping" aria-labelledby="mapping-head">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="mapping-head">One question, two tool calls</h2>
+        <p class="lead">keycloak-mcp turns a plain question into Keycloak Admin API calls.</p>
+      </div>
+      <div class="map">
+        <div class="pane cut">
+          <div class="pane-head"><span>You ask</span><span>Claude Code</span></div>
+          <div class="pane-body">
+            <p class="ask">Which groups is asmith in, in realm acme?</p>
+            <p class="answer">The answer<strong>/engineering</strong></p>
+          </div>
+        </div>
+        <div class="pane cut">
+          <div class="pane-head"><span>The client calls</span><span>keycloak-mcp</span></div>
+          <div class="pane-body">
+            <ol class="calls">
+              <li><pre><span class="fn">searchUsers</span>({ realm: "acme", search: "asmith" })
+<span class="cm">// returns asmith's user id</span></pre></li>
+              <li><pre><span class="fn">getUserGroups</span>({ realm: "acme", userId: &lt;asmith's id&gt; })
+<span class="cm">// [{ name: "engineering", path: "/engineering" }]</span></pre></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="map-note">Run against the sample realm that ships with the project.</p>
+    </div>
+  </section>
+
+  <section class="guards" aria-labelledby="guards-head">
+    <div class="container guards-grid">
+      <div class="head-block">
+        <h2 id="guards-head">Careful by default</h2>
+        <p class="lead">The write tools change a live server, so keycloak-mcp limits them.</p>
+      </div>
+      <ul class="rows">
+        <li><h3>Deletes ask first</h3><p>Destructive tools run only after you accept a confirmation dialog in the MCP client.</p></li>
+        <li><h3>The master realm is off limits</h3><p>Every write tool refuses <code>master</code>, because it holds the Keycloak administrators.</p></li>
+        <li><h3>Secrets stay hidden</h3><p>Tools that return client secrets exist only when <code>MCP_CLIENT_SECRETS_ENABLED=true</code>.</p></li>
+        <li><h3>Two transports</h3><p>Run it as a local stdio process, or share it over Streamable HTTP behind a bearer token.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="involve" id="involve" aria-labelledby="involve-head">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="involve-head">Get involved</h2>
+      </div>
+      <div class="involve-grid">
+        <div class="involve-item cut">
+          <h3>Report a bug</h3>
+          <p>Open an issue in the project’s repository, with the steps that reproduce it.</p>
+          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/issues">Open an issue</a>
+        </div>
+        <div class="involve-item cut">
+          <h3>Send a change</h3>
+          <p>Open a pull request. Keep it small and describe the problem it solves.</p>
+          <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/pulls">See pull requests</a>
+        </div>
+        <div class="involve-item cut">
+          <h3>Report a vulnerability</h3>
+          <p>Write to the maintainer privately. Never open a public issue for it.</p>
+          <a class="key key--small" href="https://github.com/filippobuletto">Contact the maintainer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <p class="closing">Strengthened Projects</p>
+      <div>
+        <h2>Projects</h2>
+        <ul>
+          <li><a class="link" href="https://github.com/strengthened/keycloak-mcp">keycloak-mcp</a></li>
+          <li><a class="link" href="https://github.com/strengthened/prometheus-healthchecks">prometheus-healthchecks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Organization</h2>
+        <ul>
+          <li><a class="link" href="https://github.com/strengthened">GitHub</a></li>
+          <li><a class="link" href="https://github.com/strengthened/strengthened.github.io">Site source</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Maintainer</h2>
+        <ul>
+          <li><a class="link" href="https://github.com/filippobuletto">Filippo Buletto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Each project states its own license in its repository.</span>
+      <span>Keycloak is a trademark of its owners. This site is not affiliated with the Keycloak project.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const host = document.querySelector('.field');
+  const canvas = host && host.querySelector('canvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  const tints = ['--color-glyph-1', '--color-glyph-2', '--color-glyph-3', '--color-glyph-4', '--color-accent-deep'].map(v);
+  const font = v('--font-outlier');
+  const CW = 8, CH = 16, RAMP = ' .:-=+*#%@';
+  const NAMES = ['listRealms', 'searchUsers', 'getUserGroups', 'getUserRoles', 'listClients', 'getClient', 'getRealm', 'getServerVersion'];
+  let cols = 0, rows = 0, dpr = 1, t = 0, running = false, raf = 0, last = 0;
+
+  const size = () => {
+    const r = host.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    cols = Math.ceil(r.width / CW); rows = Math.ceil(r.height / CH);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `12px ${font}`; ctx.textBaseline = 'top';
+  };
+
+  const noise = (x, y, k) =>
+    Math.sin(x * 0.11 + k) * Math.cos(y * 0.23 - k * 0.7) + Math.sin((x + y) * 0.05 + k * 0.4) * 0.6;
+
+  const draw = () => {
+    ctx.clearRect(0, 0, cols * CW, rows * CH);
+    const lane = Math.floor(cols * 0.62);
+    for (let y = 0; y < rows; y++) {
+      const named = y % 4 === 2 && y > 1 && y < rows - 2;
+      for (let x = 0; x < cols; x++) {
+        if (named && x >= lane) continue;
+        const fade = 1 - x / cols;
+        const n = (noise(x, y, t) + 1.6) / 3.2 * fade * 1.15;
+        if (n < 0.18) continue;
+        const i = Math.min(RAMP.length - 1, Math.floor(n * RAMP.length));
+        ctx.fillStyle = tints[Math.min(4, Math.floor(n * 4.4))];
+        ctx.fillText(RAMP[i], x * CW, y * CH);
+      }
+      if (named) {
+        const name = NAMES[(y / 4 | 0) % NAMES.length];
+        ctx.fillStyle = tints[2];
+        ctx.fillText('─'.repeat(3) + ' ', lane * CW, y * CH);
+        ctx.fillStyle = tints[4];
+        ctx.fillText(name, (lane + 4) * CW, y * CH);
+      }
+    }
+  };
+
+  const loop = (now) => {
+    if (!running) return;
+    if (now - last > 33) { t += 0.02; draw(); last = now; }
+    raf = requestAnimationFrame(loop);
+  };
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  size(); draw(); host.classList.add('is-live');
+  new ResizeObserver(() => { size(); draw(); }).observe(host);
+  new IntersectionObserver(([e]) => {
+    running = e.isIntersecting && !still.matches;
+    cancelAnimationFrame(raf);
+    if (running) raf = requestAnimationFrame(loop);
+  }).observe(host);
+})();
+</script>
+</body>
+</html>
