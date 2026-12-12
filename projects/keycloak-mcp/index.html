@@ -31,7 +31,7 @@
 </div>
 
 <header class="hero">
-  <div class="field" aria-hidden="true" data-names="listRealms searchUsers getUserGroups getUserRoles listClients getClient getRealm getServerVersion listDocs getReleaseNotes"><canvas></canvas></div>
+  <div class="field" aria-hidden="true" data-names="listRealms searchUsers getUserGroups getUserRoles listClients getClient getRealm getServerVersion listDocs getReleaseNotes getExampleToken listRealmKeys"><canvas></canvas></div>
   <div class="container">
     <div class="hero-text">
       <h1>keycloak-mcp</h1>
@@ -88,13 +88,14 @@
         <p class="lead">The write tools change a live server, so the server limits them.</p>
       </div>
       <ul class="rows">
-        <li><h3>Deletes ask first</h3><p>Deletes, realm-level changes and grants that carry admin roles of <code>realm-management</code> run only after you accept a confirmation dialog in the MCP client. The dialog names the admin roles a grant would give. Clients without dialogs can set <code>MCP_CONFIRM_MODE=flag</code>, where the call needs <code>confirm=true</code>.</p></li>
+        <li><h3>Deletes ask first</h3><p>Deletes, realm-level changes and grants that carry admin roles of <code>realm-management</code> run only after you accept a confirmation dialog in the MCP client. The dialog names the admin roles a grant would give, and lists each realm setting change as old → new. Clients without dialogs can set <code>MCP_CONFIRM_MODE=flag</code>, where the call needs <code>confirm=true</code>.</p></li>
         <li><h3>The right user, or nothing</h3><p>Tools that change a user need both the user id and the expected username. If the id names someone else, the server refuses the call and changes nothing.</p></li>
-        <li><h3>The master realm is off limits</h3><p>Every write tool refuses <code>master</code>, because it holds the Keycloak administrators.</p></li>
+        <li><h3>The master realm is off limits</h3><p>Every write tool refuses <code>master</code>, in any letter case and with surrounding spaces, because it holds the Keycloak administrators.</p></li>
         <li><h3>Secrets stay hidden</h3><p>Tools that return client secrets exist only when <code>MCP_CLIENT_SECRETS_ENABLED=true</code>.</p></li>
         <li><h3>Each user keeps their own roles</h3><p>Over HTTP the server has no Keycloak identity of its own. It exchanges each user's token and calls Keycloak as that user, so Keycloak checks the user's own admin roles.</p></li>
         <li><h3>Reads look like reads</h3><p>Every tool carries the MCP hints <code>readOnlyHint</code> and <code>destructiveHint</code>, so the client can tell a read from a change before it calls.</p></li>
         <li><h3>A limit per user</h3><p>The HTTP server can cap tool calls per user with <code>MCP_RATE_LIMIT_CALLS</code>. A call over the limit fails before it reaches Keycloak. The limit is off by default.</p></li>
+        <li><h3>Upgrades without surprises</h3><p>From 1.0.0 the server and the Helm chart follow Semantic Versioning. Tools, arguments, output fields, settings and chart values change in a breaking way only in a major release.</p></li>
         <li><h3>Three ways to run</h3><p>Run it as a local stdio process, as a shared HTTP server behind your reverse proxy, or on Kubernetes from the Helm chart.</p></li>
       </ul>
     </div>
@@ -126,6 +127,7 @@ helm install keycloak-mcp oci://ghcr.io/strengthened/charts/keycloak-mcp \
           <li><h3>Probes on a private port</h3><p>The kubelet checks <code>/q/health/*</code> on port 9000, which no Service, Ingress or HTTPRoute of the chart reaches. The pod turns ready once it reaches the issuer realm.</p></li>
           <li><h3>Your choice of route</h3><p>Expose the server with an Ingress, a Gateway API HTTPRoute or your own proxy, and limit its traffic with a NetworkPolicy.</p></li>
           <li><h3>Metrics, traces and an audit trail</h3><p>Prometheus metrics on port 9000, with a <code>PodMonitor</code> or <code>ServiceMonitor</code> from the chart. OpenTelemetry traces drop ids and query strings before export. Each tool call writes one audit line with the caller and the outcome.</p></li>
+          <li><h3>A private CA</h3><p>If your Keycloak certificate comes from a private CA, <code>keycloakCaBundle</code> mounts the CA bundle from a ConfigMap or a Secret, and the server trusts only that bundle for its Keycloak connections.</p></li>
           <li><h3>The secret stays out of Helm</h3><p>Point the chart at an existing Secret, for example one made by External Secrets or Sealed Secrets.</p></li>
         </ul>
       </div>
@@ -149,13 +151,13 @@ helm install keycloak-mcp oci://ghcr.io/strengthened/charts/keycloak-mcp \
           <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/connect.md">Connect a client</a>
         </div>
         <div class="involve-item cut">
-          <h3>95 tools</h3>
-          <p>Every tool the server offers, each with an example prompt. Some read the Keycloak documentation of the release you run.</p>
+          <h3>133 tools</h3>
+          <p>Every tool the server offers, each with an example prompt, from realm settings and roles to lockouts and lost passkeys. Some read the Keycloak documentation of the release you run.</p>
           <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/tools.md">Browse the tools</a>
         </div>
         <div class="involve-item cut">
           <h3>Configuration</h3>
-          <p>Every setting: grant types, HTTP sign-in, confirmations, rate limit, metrics, traces and logs.</p>
+          <p>Every setting: a private CA, grant types, HTTP sign-in, confirmations, rate limit, metrics, traces and logs.</p>
           <a class="key key--small" href="https://github.com/strengthened/keycloak-mcp/blob/main/docs/configuration.md">Read the settings</a>
         </div>
         <div class="involve-item cut">
