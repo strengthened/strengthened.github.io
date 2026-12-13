@@ -64,6 +64,8 @@ code, .mono { font-family: var(--font-outlier); font-size: 0.92em; }
 .hero-text { display: grid; gap: var(--space-lg); max-width: 620px; padding-top: var(--space-3xl); }
 .hero h1 { font-size: var(--text-display); line-height: 1.02; max-width: 12ch; }
 .hero .lead { color: var(--color-ink-2); max-width: 42ch; }
+.title-icon { display: grid; justify-items: start; gap: var(--space-md); }
+.title-icon img { width: 0.8em; height: 0.8em; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
 
 /* ---------- projects: the index ---------- */
@@ -77,6 +79,8 @@ code, .mono { font-family: var(--font-outlier); font-size: 0.92em; }
 .index th:first-child { padding-left: var(--space-md); }
 .index .name { font: 600 var(--text-title)/1.15 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; }
 .index tr.lead-row .name { font-size: var(--text-2xl); }
+.name--icon { display: inline-flex; align-items: center; gap: 0.35em; }
+.name--icon img { width: 1em; height: 1em; flex: none; }
 .index .name:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
 .index .desc { max-width: 52ch; }
 .index .desc a { margin-top: var(--space-xs); display: inline-block; }
